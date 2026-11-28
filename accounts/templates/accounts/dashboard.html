@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        color: #333;
+      }
+
+      .navbar {
+        background: #2563eb;
+        color: white;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar h2 {
+        margin: 0;
+      }
+
+      .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 14px;
+      }
+
+      .navbar a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 50px auto;
+        padding: 0 20px;
+      }
+
+      .welcome {
+        margin-bottom: 30px;
+      }
+
+      .welcome h1 {
+        margin-bottom: 8px;
+        color: #222;
+      }
+
+      .welcome p {
+        color: #777;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h2 {
+        margin-top: 0;
+        color: #2563eb;
+      }
+
+      .card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .role {
+        display: inline-block;
+        background: #e0e7ff;
+        color: #3730a3;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .button {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 18px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+
+      .button:hover {
+        background: #1d4ed8;
+      }
+
+      .logout {
+        background: #dc2626;
+      }
+
+      .logout:hover {
+        background: #b91c1c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="navbar">
+      <h2>Smart Internship System</h2>
+
+      <div>
+        <a href="{% url 'profile' %}">My Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="welcome">
+        <h1>Welcome, {{ user.username }}!</h1>
+        <p>Welcome to your internship dashboard.</p>
+      </div>
+
+      {% if role == "Student" %}
+
+      <div class="card">
+        <span class="role">Student</span>
+
+        <h2>My Requests</h2>
+
+        <p>View and manage your internship requests.</p>
+
+        <a href="#" class="button"> View My Requests </a>
+      </div>
+
+      {% elif role == "Lecturer" %}
+
+      <div class="card">
+        <span class="role">Lecturer</span>
+
+        <h2>Review Queue</h2>
+
+        <p>Review and evaluate student internship requests.</p>
+
+        <a href="#" class="button"> Review Requests </a>
+      </div>
+
+      {% elif role == "Admin" %}
+
+      <div class="card">
+        <span class="role">Admin</span>
+
+        <h2>User Controls</h2>
+
+        <p>Manage users and system access.</p>
+
+        <a href="/admin/" class="button"> Open Admin Panel </a>
+      </div>
+
+      {% else %}
+
+      <div class="card">
+        <span class="role">No Role</span>
+
+        <h2>Welcome</h2>
+
+        <p>No role has been assigned to this account.</p>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>

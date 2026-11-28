@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Profile</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 500px;
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 30px;
+      }
+
+      .profile-info {
+        margin-bottom: 25px;
+      }
+
+      .info-item {
+        padding: 15px;
+        margin-bottom: 12px;
+        background: #f9fafb;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .label {
+        display: block;
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 5px;
+      }
+
+      .value {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .role {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #e0e7ff;
+        color: #3730a3;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+      }
+
+      .button {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        color: white;
+        background: #2563eb;
+      }
+
+      .button:hover {
+        background: #1d4ed8;
+      }
+
+      .logout {
+        background: #dc2626;
+      }
+
+      .logout:hover {
+        background: #b91c1c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>My Profile</h1>
+
+      <p class="subtitle">Your account information</p>
+
+      <div class="profile-info">
+        <div class="info-item">
+          <span class="label">Username</span>
+          <span class="value">{{ user.username }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Email</span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Student ID</span>
+          <span class="value">
+            {{ user.student_id|default:"Not provided" }}
+          </span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Faculty</span>
+          <span class="value"> {{ user.faculty|default:"Not provided" }} </span>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Role</span>
+          <span class="role"> {{ role }} </span>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a href="{% url 'dashboard' %}" class="button"> Dashboard </a>
+
+        <a href="{% url 'logout' %}" class="button logout"> Logout </a>
+      </div>
+    </div>
+  </body>
+</html>

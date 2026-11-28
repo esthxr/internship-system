@@ -11,3 +11,21 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return f"{self.username} ({self.get_full_name() or 'User'})"
+
+class InternshipRequest(models.Model):
+    student = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE
+    )
+
+    company_name = models.CharField(max_length=200)
+
+    position = models.CharField(max_length=200)
+
+    status = models.CharField(
+        max_length=20,
+        default='Pending'
+    )
+
+    def __str__(self):
+        return f"{self.student.username} - {self.company_name}"
