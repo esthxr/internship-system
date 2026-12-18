@@ -3,15 +3,20 @@ from django.db import models
 
 class CustomUser(AbstractUser):
     student_id = models.CharField(
-        max_length=10,
-        blank=True,
-        null=True
+    max_length=10,
+    blank=True,
+    null=True
     )
 
     faculty = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True
+    max_length=100,
+    blank=True,
+    null=True
+    )
+
+    role = models.CharField(
+    max_length=20,
+    default='Student'
     )
 
     def __str__(self):
