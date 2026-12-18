@@ -1,11 +1,10 @@
-# Register your models here.
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import CustomUser, InternshipRequest
-
+from .models import CustomUser
 
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
+
     fieldsets = UserAdmin.fieldsets + (
         ('Internship Information', {
             'fields': ('student_id', 'faculty'),
@@ -16,15 +15,4 @@ class CustomUserAdmin(UserAdmin):
         ('Internship Information', {
             'fields': ('student_id', 'faculty'),
         }),
-    )
-
-
-@admin.register(InternshipRequest)
-class InternshipRequestAdmin(admin.ModelAdmin):
-    list_display = ('student', 'company_name', 'position', 'status')
-    list_filter = ('status',)
-    search_fields = (
-        'student__username',
-        'company_name',
-        'position',
     )

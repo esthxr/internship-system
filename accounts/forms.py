@@ -2,41 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import CustomUser
 
-
 class CustomUserCreationForm(UserCreationForm):
     class Meta:
         model = CustomUser
-        fields = (
-            'username',
-            'email',
-            'student_id',
-            'faculty',
-            'password1',
-            'password2',
-        )
-
-from django import forms
-from django.contrib.auth.forms import UserCreationForm
-from .models import CustomUser, InternshipRequest
-
-
-class CustomUserCreationForm(UserCreationForm):
-    class Meta:
-        model = CustomUser
-        fields = (
-            'username',
-            'email',
-            'student_id',
-            'faculty',
-            'password1',
-            'password2',
-        )
-
-
-class InternshipRequestForm(forms.ModelForm):
-    class Meta:
-        model = InternshipRequest
-        fields = (
-            'company_name',
-            'position',
-        )
+        fields = ('username', 'email', 'first_name', 'last_name', 'student_id', 'faculty')
