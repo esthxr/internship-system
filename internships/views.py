@@ -8,16 +8,20 @@ from .serializers import (
     StudentProfileSerializer,
     InternshipRequestSerializer
 )
+from .permissions import IsStudentOrReadOnly
+
 
 class StudentProfileViewSet(viewsets.ModelViewSet):
     queryset = StudentProfile.objects.all()
     serializer_class = StudentProfileSerializer
+
 
 class InternshipRequestViewSet(viewsets.ModelViewSet):
     queryset = InternshipRequest.objects.select_related(
         'student__user'
     ).all()
     serializer_class = InternshipRequestSerializer
+    permission_classes = [IsStudentOrReadOnly]
 
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['status']
