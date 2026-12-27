@@ -118,11 +118,264 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Update Nested Student Profile",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"student_detail\": {\r\n        \"gpa\": \"3.50\",\r\n        \"major\": \"Computer Science\"\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/requests/1/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "requests",
+            "1",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Nested Internship Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"student_detail\": {\r\n        \"user\": 5,\r\n        \"student_id\": \"LAB0701\",\r\n        \"gpa\": \"3.25\",\r\n        \"major\": \"Information Technology\"\r\n    },\r\n    \"company_name\": \"Test Company\",\r\n    \"position\": \"Software Developer\",\r\n    \"start_date\": \"2027-06-01\",\r\n    \"end_date\": \"2027-09-01\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/requests/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "requests",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by Status (APPROVED)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter by Status (PENDING)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Company Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Company Name (Test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Staff Cannot Create Requests",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Student Can Create Own Request",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{auth_password_1ck2}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "Leo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"student_detail\": {\r\n    \"user\": 5,\r\n    \"student_id\": \"LAB0701\",\r\n    \"gpa\": \"3.25\",\r\n    \"major\": \"Information Technology\"\r\n  },\r\n  \"company_name\": \"Student Test Company\",\r\n  \"position\": \"Web Developer\",\r\n  \"start_date\": \"2027-07-01\",\r\n  \"end_date\": \"2027-10-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/requests/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "requests",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Student Can Update Own Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Student Cannot Update Others' Requests.",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Staff Cannot Update Requests",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{auth_password_0hgc}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "Matthew",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"company_name\": \"Staff Unauthorized Update\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/requests/7/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "requests",
+            "7",
+            ""
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
     {
       "key": "auth_password_17rm",
+      "secret": true
+    },
+    {
+      "key": "auth_password_1ck2",
+      "secret": true
+    },
+    {
+      "key": "auth_password_0hgc",
       "secret": true
     }
   ]
